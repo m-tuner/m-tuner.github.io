@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mevam Tuner</title>
+<meta name="description" content="A clean tuner for guitar, bass and ukulele. Uses only the microphone; nothing leaves your phone.">
+<meta name="theme-color" content="#2b3b4c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mevam Tuner iOS">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <defs>
+    <!-- Cut-in look: dark shade on the upper left inside, thin light on the lower right outside. -->
+    <filter id="cut" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feOffset in="SourceAlpha" dx=".7" dy=".8" result="moved"/>
+      <feFlood flood-color="#9fbbd6" flood-opacity=".34"/><feComposite in2="moved" operator="in"/><feComposite in2="SourceAlpha" operator="out" result="light"/>
+      <feOffset in="SourceAlpha" dx="1" dy="1.3"/><feGaussianBlur stdDeviation=".7" result="soft"/>
+      <feFlood flood-color="#050c14" flood-opacity=".85"/><feComposite in2="soft" operator="out"/><feComposite in2="SourceAlpha" operator="in" result="shade"/>
+      <feMerge><feMergeNode in="light"/><feMergeNode in="SourceGraphic"/><feMergeNode in="shade"/></feMerge>
+    </filter>
+    <symbol id="i-fork" viewBox="0 0 24 24"><g transform="rotate(45 12 12)"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8.6.8V9a3.4 3.4 0 0 0 6.8 0V.8M12 12.5V22"/><circle cx="12" cy="22.3" r="1.9" fill="currentColor"/></g></symbol>
+    <symbol id="i-tone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" d="M3 10.5v3M6.6 7.5v9M10.2 4v16M13.8 8v8M17.4 5.5v13M21 10.5v3"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M10.3 2.8h3.4l.5 2.6 1.7.7 2.2-1.5 2.4 2.4L19 9.2l.7 1.7 2.6.5v3.4l-2.6.5-.7 1.7 1.5 2.2-2.4 2.4-2.2-1.5-1.7.7-.5 2.6h-3.4l-.5-2.6-1.7-.7-2.2 1.5L3.5 19.2 5 17l-.7-1.7-2.6-.5v-3.400l2.6-.5.7-1.700L3.5 7l2.4-2.4 2.2 1.5 1.7-.7z" transform="translate(1.080 -.1) scale(.91)"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 11.500a7 7 0 0 0 14 0M12 18.500V21M8.5 21.300h7"/></symbol>
+    <symbol id="i-guitar" viewBox="0 0 48 48"><g transform="rotate(45 24 24)"><path fill="currentColor" fill-rule="evenodd" d="M22.3 4h3.400v17.200c4.2-.6 7 1.5 7 4.7 0 2.2-1.3 3.2-1.3 4.7 0 1.9 3.2 3.6 3.2 8.2 0 5.4-4.7 8.7-10.6 8.700s-10.6-3.3-10.6-8.700c0-4.6 3.2-6.3 3.2-8.2 0-1.5-1.3-2.5-1.3-4.7 0-3.2 2.8-5.3 7-4.700zM24 27.200a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.600zM19.5 39h9v2h-9z"/><path fill="currentColor" d="M21 -3h6l-.6 6.400h-4.800z"/><path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M19-1.500h-.6M19 1.700h-.6M29-1.500h.6M29 1.700h.6"/></g></symbol>
+    <symbol id="i-bass" viewBox="0 0 48 48"><g transform="rotate(45 24 24)"><path fill="currentColor" fill-rule="evenodd" d="M22.4 2h3.200v23.500c1.5-.3 2.7-1.6 3.2-3.8.4-1.8 2.3-2.2 3.5-.8 1.9 2.3 1.3 5.5-.1 8-1 1.8-.7 3.2.5 5 1.3 2 2.1 3.9 1.5 6.7-1 4.5-5.2 6.9-10.2 6.900s-9.2-2.4-10.2-6.900c-.6-2.8.3-4.7 1.5-6.7 1.2-1.8 1.3-3 .2-5-1.7-3.2-2.2-7.6.3-10.7 1.4-1.7 3.3-.9 3.3 1.1 0 3.3 1.3 5.7 3.3 6.200zM20 31.500h8v2.200h-8zM20 40h8v2.400h-8z"/><path fill="currentColor" d="M21.8-5.500c2.5-1.4 5.2-.4 5.2 2.200L25.8 2.600h-3.600z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M19.6-3.600H19M19.9-.4h-.6M19.6 2.600H19"/></g></symbol>
+    <symbol id="i-ukulele" viewBox="0 0 48 48"><g transform="rotate(45 24 24)"><path fill="currentColor" fill-rule="evenodd" d="M22.2 8h3.600v16.400c3.6-.5 5.7 1.2 5.7 3.7 0 1.8-1 2.7-1 3.9 0 1.6 2.7 2.9 2.7 6.5 0 4.4-4 7-9.2 7s-9.2-2.6-9.2-7c0-3.6 2.7-4.9 2.7-6.5 0-1.2-1-2.1-1-3.9 0-2.5 2.1-4.2 5.7-3.700zM24 29a2.9 2.9 0 1 0 0 5.8 2.9 2.9 0 0 0 0-5.800zM20.5 38.800h7v1.800h-7z"/><path fill="currentColor" d="M21 1.500h6l-.7 5.900h-4.600z"/><path stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M19 2.800h-.6M19 5.800h-.6M29 2.800h.6M29 5.800h.6"/></g></symbol>
+  </defs>
+</svg>
+
+<main>
+  <section id="tuner">
+    <h1 class="brand">MEVAM TUNER</h1>
+    <button id="tuning" class="pill" aria-label="Change tuning"></button>
+    <svg id="gauge" viewBox="14 14 372 210" role="img" aria-label="Tuning gauge">
+      <g id="scale" filter="url(#cut)"></g>
+      <g id="pointer"><path id="needle"/><path id="arrow"/></g>
+      <circle id="hub" cx="200" cy="205" r="6"/>
+    </svg>
+    <div class="reading">
+      <div id="note" class="idle">–</div>
+      <div id="cents"></div>
+      <div id="hint" role="status"></div>
+      <button id="start" class="pill" hidden><svg aria-hidden="true"><use href="#i-mic"/></svg>Start tuning</button>
+    </div>
+    <div id="strings" class="strings"></div>
+    <div class="modes">
+      <button id="auto" class="pill">Auto</button>
+      <button id="chromatic" class="pill">Chromatic</button>
+    </div>
+  </section>
+
+  <section id="tone" hidden>
+    <h2>Reference tone</h2>
+    <p class="soft center">Tap to play, tap again to stop.</p>
+    <p id="toneInfo" class="center"></p>
+    <div id="tones" class="tones"></div>
+  </section>
+
+  <section id="settings" hidden>
+    <h2>Settings</h2>
+    <h3>Instrument</h3>
+    <div id="instruments" class="tiles"></div>
+    <h3>Tuning</h3>
+    <div id="tunings" class="list"></div>
+    <h3>A4 pitch</h3>
+    <div class="row"><button id="a4down" class="round" aria-label="Lower A4">−</button><output id="a4"></output><button id="a4up" class="round" aria-label="Raise A4">+</button></div>
+    <h3>About</h3>
+    <p class="soft">Mevam Tuner listens through the microphone only while the Tuner screen is open. Sound is never recorded or sent anywhere. No account, no ads, no internet needed.</p>
+    <p class="soft">Version 1.0 · Free and open source (MIT)</p>
+  </section>
+</main>
+
+<nav>
+  <button data-tab="tuner"><svg aria-hidden="true"><use href="#i-fork"/></svg>Tuner</button>
+  <button data-tab="tone"><svg aria-hidden="true"><use href="#i-tone"/></svg>Reference Tone</button>
+  <button data-tab="settings"><svg aria-hidden="true"><use href="#i-gear"/></svg>Settings</button>
+</nav>
+<script src="pitch.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
